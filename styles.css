@@ -1,0 +1,148 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f0f2f5;
+  padding-top: 50px;
+  margin: 0;
+}
+
+@keyframes cardArrival {
+  from {
+      opacity: 0;
+      transform: translateY(30px);
+  }
+
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+      transform: translateY(0);
+  }
+
+  50% {
+      transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse {
+  0% {
+      transform: scale(1);
+  }
+
+  50% {
+      transform: scale(1.15);
+  }
+
+  100% {
+      transform: scale(1);
+  }
+}
+
+.product-card {
+  background: white;
+  width: 320px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  text-align: left;
+  animation: cardArrival 0.8s ease-out forwards;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: scale(1.05);
+}
+
+.discount-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #ff4757;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.product-title {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.product-price {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.buy-button {
+  width: 100%;
+  padding: 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+  animation: bounce 2s infinite ease-in-out;
+}
+
+.buy-button:hover {
+  animation-play-state: paused;
+  background-color: #0056b3;
+}
+
+.container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border: 1px solid #ccc;
+  margin: 50px;
+}
+
+.square {
+  width: 100px;
+  height: 100px;
+  background-color: yellow;
+  position: absolute;
+  animation: moveAround 4s infinite linear;
+  cursor: pointer;
+}
+
+@keyframes moveAround {
+  0% {
+    transform: translate(0, 0);
+    background-color: yellow;
+  }
+  25% {
+    transform: translate(200px, 0);
+    background-color: red;
+  }
+  50% {
+    transform: translate(200px, 200px);
+    background-color: blue;
+  }
+  75% {
+    transform: translate(0, 200px);
+    background-color: green;
+  }
+  100% {
+    transform: translate(0, 0);
+    background-color: yellow;
+  }
+}
+.square:hover {
+animation-play-state: paused;
+}
